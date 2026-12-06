@@ -19,7 +19,7 @@ export function NoteEditorModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden">
+    <div className="animate-ios-slide-up fixed inset-0 z-50 md:hidden">
       <NoteEditorPane
         note={note}
         isNew={!note}

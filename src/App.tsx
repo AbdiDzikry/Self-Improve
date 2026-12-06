@@ -1,9 +1,16 @@
-import { useState, useMemo } from 'react';
-import { Search, Pin, Trash2, Lightbulb } from 'lucide-react';
+import { useState, useMemo, useEffect } from 'react';
+import { Search, SquarePen, Pin, Trash2, Lightbulb, Layers } from 'lucide-react';
 import { useNotes } from './hooks/useNotes';
 import { NoteEditorModal } from './components/NoteEditorModal';
 import { NoteEditorPane } from './components/NoteEditorPane';
 import { FloatingNav, type NavTab } from './components/FloatingNav';
+import { IdeaReviewDeck } from './components/IdeaReviewDeck';
+import { TrashModal } from './components/TrashModal';
+import { BusinessIdeasView } from './components/BusinessIdeasView';
+import { NingsihChatView, type NingsihContext } from './components/NingsihChatView';
+import { ProfileView, loadProfile, applyAppearance } from './components/ProfileView';
+import { PolaroidCameraView } from './components/PolaroidCameraView';
+import { DraggableNingsihButton } from './components/DraggableNingsihButton';
 import type { Note } from './types/note';
 
 function formatDate(timestamp: number): string {
@@ -24,12 +31,30 @@ function formatDate(timestamp: number): string {
 }
 
 export function App() {
-  const { notes, addNote, updateNote, deleteNote, togglePin } = useNotes();
+  const {
+    notes,
+    trashedNotes,
+    addNote,
+    updateNote,
+    moveToTrash,
+    restoreNote,
+    permanentDelete,
+    emptyTrash,
+    togglePin,
+  } = useNotes();
   const [activeTab, setActiveTab] = useState<NavTab>('notes');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
   const [isMobileEditorOpen, setIsMobileEditorOpen] = useState(false);
+  const [isReviewOpen, setIsReviewOpen] = useState(false);
+  const [isTrashOpen, setIsTrashOpen] = useState(false);
+  const [quickNingsihContext, setQuickNingsihContext] =
+    useState<NingsihContext | null>(null);
+
+  useEffect(() => {
+    applyAppearance(loadProfile().appearance);
+  }, []);
 
   const filteredNotes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -72,7 +97,7 @@ export function App() {
   };
 
   const handleDelete = (id: string) => {
-    deleteNote(id);
+    moveToTrash(id);
     if (selectedId === id) {
       setSelectedId(null);
       setIsCreatingNew(false);
@@ -140,14 +165,30 @@ export function App() {
   };
 
   return (
-    <div className="flex h-dvh w-full bg-[var(--ios-bg)] md:pl-20">
+    <div
+      data-theme={activeTab}
+      className="flex h-dvh w-full bg-[var(--ios-bg)] md:pl-20"
+    >
       <FloatingNav
         activeTab={activeTab}
         onSelectTab={setActiveTab}
-        onNewNote={openNewNote}
       />
 
-      {/* Left Sidebar (Full width on Mobile, Fixed Sidebar on Tablet/Desktop) */}
+      <div
+        key={activeTab}
+        className="animate-ios-tab flex h-full w-full"
+      >
+      {activeTab === 'profile' ? (
+        <ProfileView />
+      ) : activeTab === 'camera' ? (
+        <PolaroidCameraView />
+      ) : activeTab === 'ningsih' ? (
+        <NingsihChatView />
+      ) : activeTab === 'business' ? (
+        <BusinessIdeasView />
+      ) : (
+        <>
+          {/* Left Sidebar (Full width on Mobile, Fixed Sidebar on Tablet/Desktop) */}
       <aside className="flex h-full w-full flex-col border-[var(--ios-separator)] md:w-80 md:shrink-0 md:border-r lg:w-96">
         {/* Sticky Frosted Header */}
         <header className="safe-top sticky top-0 z-10 bg-[var(--ios-bg)]/85 px-4 pb-3 backdrop-blur-xl">
@@ -155,9 +196,40 @@ export function App() {
             <h1 className="text-[34px] font-bold tracking-tight text-[var(--ios-label)] md:text-[28px]">
               Catatan Ide
             </h1>
-            <span className="text-[13px] font-medium text-[var(--ios-secondary)]">
-              {notes.length} Ide
-            </span>
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                onClick={() => setIsReviewOpen(true)}
+                aria-label="Review ide ala Tinder"
+                title="Review Ide"
+                className="text-[var(--ios-secondary)] hover:text-[var(--ios-accent)] active:opacity-60"
+              >
+                <Layers className="h-5 w-5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsTrashOpen(true)}
+                aria-label="Buka tong sampah"
+                title="Tong Sampah"
+                className="relative text-[var(--ios-secondary)] hover:text-[var(--ios-red)] active:opacity-60"
+              >
+                <Trash2 className="h-5 w-5" />
+                {trashedNotes.length > 0 && (
+                  <span className="absolute -right-1.5 -top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--ios-red)] px-1 text-[10px] font-bold text-white">
+                    {trashedNotes.length}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={openNewNote}
+                aria-label="Buat catatan ide baru"
+                title="Buat Ide Baru"
+                className="text-[var(--ios-accent)] active:opacity-60"
+              >
+                <SquarePen className="h-6 w-6" />
+              </button>
+            </div>
           </div>
 
           {/* iOS Search Bar */}
@@ -255,6 +327,47 @@ export function App() {
         onSave={handleSave}
         onDelete={handleDelete}
       />
+
+      {/* Tinder-style Idea Review Deck */}
+      <IdeaReviewDeck
+        notes={notes}
+        isOpen={isReviewOpen}
+        onClose={() => setIsReviewOpen(false)}
+        onDiscard={handleDelete}
+      />
+
+      {/* Trash Modal (30-day auto delete) */}
+      <TrashModal
+        trashedNotes={trashedNotes}
+        isOpen={isTrashOpen}
+        onClose={() => setIsTrashOpen(false)}
+        onRestore={restoreNote}
+        onPermanentDelete={permanentDelete}
+        onEmptyTrash={emptyTrash}
+      />
+        </>
+      )}
+      </div>
+
+      {/* Draggable Peek Ningsih Button on each feature menu */}
+      {activeTab !== 'ningsih' && activeTab !== 'profile' && activeTab !== 'camera' && (
+        <DraggableNingsihButton
+          onClick={() =>
+            setQuickNingsihContext(activeTab === 'business' ? 'business' : 'notes')
+          }
+          title={`Tanya Ningsih (${activeTab === 'business' ? 'Ide Bisnis' : 'Catatan Ide'})`}
+        />
+      )}
+
+      {/* Context-aware Ningsih Quick Modal */}
+      {quickNingsihContext && (
+        <div className="animate-ios-slide-up fixed inset-0 z-50 md:inset-auto md:bottom-6 md:right-6 md:h-[560px] md:w-[400px] md:overflow-hidden md:rounded-3xl md:border md:border-[var(--ios-separator)] md:shadow-2xl">
+          <NingsihChatView
+            focusContext={quickNingsihContext}
+            onClose={() => setQuickNingsihContext(null)}
+          />
+        </div>
+      )}
     </div>
   );
 }

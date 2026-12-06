@@ -1,18 +1,13 @@
-import { Lightbulb, SquarePen } from 'lucide-react';
+import { Lightbulb, Briefcase, Sparkles, Camera, User } from 'lucide-react';
 
-export type NavTab = 'notes';
+export type NavTab = 'notes' | 'business' | 'ningsih' | 'camera' | 'profile';
 
 interface FloatingNavProps {
   activeTab: NavTab;
   onSelectTab: (tab: NavTab) => void;
-  onNewNote: () => void;
 }
 
-export function FloatingNav({
-  activeTab,
-  onSelectTab,
-  onNewNote,
-}: FloatingNavProps) {
+export function FloatingNav({ activeTab, onSelectTab }: FloatingNavProps) {
   return (
     <nav
       aria-label="Navigasi utama"
@@ -23,7 +18,7 @@ export function FloatingNav({
         onClick={() => onSelectTab('notes')}
         aria-label="Catatan Ide"
         title="Catatan Ide"
-        className={`flex h-11 w-11 items-center justify-center rounded-full transition-all active:scale-95 ${
+        className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 active:scale-90 ${
           activeTab === 'notes'
             ? 'bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]'
             : 'text-[var(--ios-secondary)] hover:text-[var(--ios-label)]'
@@ -32,16 +27,60 @@ export function FloatingNav({
         <Lightbulb className="h-5 w-5" />
       </button>
 
-      <div className="h-5 w-px bg-[var(--ios-separator)] md:h-px md:w-5" />
+      <button
+        type="button"
+        onClick={() => onSelectTab('business')}
+        aria-label="Ide Bisnis"
+        title="Ide Bisnis"
+        className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 active:scale-90 ${
+          activeTab === 'business'
+            ? 'bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]'
+            : 'text-[var(--ios-secondary)] hover:text-[var(--ios-label)]'
+        }`}
+      >
+        <Briefcase className="h-5 w-5" />
+      </button>
 
       <button
         type="button"
-        onClick={onNewNote}
-        aria-label="Buat ide baru"
-        title="Buat ide baru"
-        className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--ios-accent)] text-white shadow-sm transition-transform active:scale-95"
+        onClick={() => onSelectTab('ningsih')}
+        aria-label="Ningsih AI"
+        title="Ningsih AI"
+        className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 active:scale-90 ${
+          activeTab === 'ningsih'
+            ? 'bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]'
+            : 'text-[var(--ios-secondary)] hover:text-[var(--ios-label)]'
+        }`}
       >
-        <SquarePen className="h-5 w-5" />
+        <Sparkles className="h-5 w-5" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onSelectTab('camera')}
+        aria-label="Kamera Polaroid"
+        title="Kamera Polaroid"
+        className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 active:scale-90 ${
+          activeTab === 'camera'
+            ? 'bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]'
+            : 'text-[var(--ios-secondary)] hover:text-[var(--ios-label)]'
+        }`}
+      >
+        <Camera className="h-5 w-5" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onSelectTab('profile')}
+        aria-label="Profil & Tema"
+        title="Profil & Tema"
+        className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 active:scale-90 ${
+          activeTab === 'profile'
+            ? 'bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]'
+            : 'text-[var(--ios-secondary)] hover:text-[var(--ios-label)]'
+        }`}
+      >
+        <User className="h-5 w-5" />
       </button>
     </nav>
   );
