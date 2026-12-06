@@ -1,8 +1,9 @@
 import { useState, useMemo } from 'react';
-import { Search, SquarePen, Pin, Trash2, Lightbulb } from 'lucide-react';
+import { Search, Pin, Trash2, Lightbulb } from 'lucide-react';
 import { useNotes } from './hooks/useNotes';
 import { NoteEditorModal } from './components/NoteEditorModal';
 import { NoteEditorPane } from './components/NoteEditorPane';
+import { FloatingNav, type NavTab } from './components/FloatingNav';
 import type { Note } from './types/note';
 
 function formatDate(timestamp: number): string {
@@ -24,6 +25,7 @@ function formatDate(timestamp: number): string {
 
 export function App() {
   const { notes, addNote, updateNote, deleteNote, togglePin } = useNotes();
+  const [activeTab, setActiveTab] = useState<NavTab>('notes');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isCreatingNew, setIsCreatingNew] = useState(false);
@@ -138,7 +140,13 @@ export function App() {
   };
 
   return (
-    <div className="flex h-dvh w-full bg-[var(--ios-bg)]">
+    <div className="flex h-dvh w-full bg-[var(--ios-bg)] md:pl-20">
+      <FloatingNav
+        activeTab={activeTab}
+        onSelectTab={setActiveTab}
+        onNewNote={openNewNote}
+      />
+
       {/* Left Sidebar (Full width on Mobile, Fixed Sidebar on Tablet/Desktop) */}
       <aside className="flex h-full w-full flex-col border-[var(--ios-separator)] md:w-80 md:shrink-0 md:border-r lg:w-96">
         {/* Sticky Frosted Header */}
@@ -147,14 +155,9 @@ export function App() {
             <h1 className="text-[34px] font-bold tracking-tight text-[var(--ios-label)] md:text-[28px]">
               Catatan Ide
             </h1>
-            <button
-              type="button"
-              onClick={openNewNote}
-              aria-label="Buat catatan ide baru"
-              className="hidden text-[var(--ios-accent)] active:opacity-60 md:block"
-            >
-              <SquarePen className="h-6 w-6" />
-            </button>
+            <span className="text-[13px] font-medium text-[var(--ios-secondary)]">
+              {notes.length} Ide
+            </span>
           </div>
 
           {/* iOS Search Bar */}
@@ -218,22 +221,6 @@ export function App() {
             </div>
           )}
         </main>
-
-        {/* Mobile-only iOS Bottom Bar */}
-        <footer className="safe-bottom fixed bottom-0 left-0 right-0 z-10 flex items-center justify-between border-t border-[var(--ios-separator)] bg-[var(--ios-card-elevated)] px-5 pt-3 backdrop-blur-xl md:hidden">
-          <div className="w-8" />
-          <span className="text-[12px] font-medium text-[var(--ios-secondary)]">
-            {notes.length} Catatan
-          </span>
-          <button
-            type="button"
-            onClick={openNewNote}
-            aria-label="Buat catatan ide baru"
-            className="text-[var(--ios-accent)] active:opacity-60"
-          >
-            <SquarePen className="h-6 w-6" />
-          </button>
-        </footer>
       </aside>
 
       {/* Right Detail/Editor Pane (Tablet & Desktop only) */}
