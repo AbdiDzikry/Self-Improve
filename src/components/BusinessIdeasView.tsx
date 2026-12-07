@@ -109,7 +109,7 @@ function BusinessEditorPane({
   };
 
   return (
-    <div className="flex h-full flex-col bg-[var(--ios-bg)] md:bg-[var(--ios-card)]">
+    <div className="flex h-full flex-col md:bg-[var(--ios-card)]">
       {/* Top Bar */}
       <header className="safe-top flex items-center justify-between border-b border-[var(--ios-separator)] bg-[var(--ios-card-elevated)] px-4 pb-3 backdrop-blur-xl md:pt-3">
         {showBackButton ? (

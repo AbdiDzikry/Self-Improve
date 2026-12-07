@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { User, Palette, ChevronsUpDown, Check } from 'lucide-react';
+import { Palette, ChevronsUpDown, Check } from 'lucide-react';
 
 export type AppearanceMode =
   | 'system'
@@ -10,7 +10,9 @@ export type AppearanceMode =
   | 'pine'
   | 'k-pink'
   | 'olive'
-  | 'lavender';
+  | 'lavender'
+  | 'liquid-glass'
+  | 'neumorphism';
 
 export interface UserProfile {
   name: string;
@@ -92,20 +94,30 @@ export function ProfileView() {
     { id: 'k-pink', label: 'Pink Korea', swatch: '#EC4899' },
     { id: 'olive', label: 'Olive', swatch: '#A3B18A' },
     { id: 'lavender', label: 'Lavender', swatch: '#8B5CF6' },
+    { id: 'liquid-glass', label: 'Liquid Glass', swatch: '#0EA5E9' },
+    { id: 'neumorphism', label: 'Neumorphism', swatch: '#E6E9EF' },
   ];
 
   const activeTheme =
     themes.find((t) => t.id === profile.appearance) ?? themes[0];
 
+  const initial = (profile.name || 'S').trim().charAt(0).toUpperCase();
+
   return (
-    <div className="flex h-full w-full flex-col overflow-y-auto bg-[var(--ios-bg)] pb-28 md:pb-10">
-      <header className="safe-top sticky top-0 z-10 bg-[var(--ios-bg)]/85 px-4 pb-3 backdrop-blur-xl md:px-8">
-        <div className="mx-auto flex max-w-xl items-center justify-between">
-          <h1 className="text-[34px] font-bold tracking-tight text-[var(--ios-label)] md:text-[28px]">
-            Profil
-          </h1>
+    <div className="flex h-full w-full flex-col overflow-y-auto pb-28 md:pb-10">
+      {/* iOS Frosted Large Title Header */}
+      <header className="safe-top sticky top-0 z-10 border-b border-[var(--ios-separator)]/50 bg-[var(--ios-bg)]/80 px-4 pb-3 pt-2 backdrop-blur-2xl md:px-8">
+        <div className="mx-auto flex max-w-xl items-end justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--ios-secondary)]">
+              Pengaturan
+            </p>
+            <h1 className="text-[32px] font-bold leading-tight tracking-tight text-[var(--ios-label)]">
+              Profil
+            </h1>
+          </div>
           {savedToast && (
-            <span className="flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-[13px] font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="mb-1 flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-[12px] font-semibold text-emerald-600 dark:text-emerald-400">
               <Check className="h-3.5 w-3.5" />
               Tersimpan
             </span>
@@ -113,31 +125,29 @@ export function ProfileView() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-xl space-y-6 px-4 pt-3 md:px-8">
-        {/* Avatar & Name Preview */}
-        <div className="flex items-center gap-4 rounded-2xl bg-[var(--ios-card)] p-4 shadow-xs">
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]">
-            <User className="h-8 w-8" />
+      <main className="mx-auto w-full max-w-xl space-y-6 px-4 pt-5 md:px-8">
+        {/* Apple ID Style Centered Profile Hero */}
+        <section className="flex flex-col items-center rounded-2xl bg-[var(--ios-card)] px-5 py-6 text-center shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+          <div className="mb-3 flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-[var(--ios-accent)] to-[var(--ios-accent)]/70 text-[32px] font-bold text-white shadow-sm">
+            {initial}
           </div>
-          <div className="min-w-0 flex-1">
-            <h2 className="truncate text-[20px] font-bold text-[var(--ios-label)]">
-              {profile.name || 'Pengguna'}
-            </h2>
-            <p className="truncate text-[14px] text-[var(--ios-secondary)]">
-              {profile.goal || 'Atur target self-improvement kamu'}
-            </p>
-          </div>
-        </div>
+          <h2 className="text-[22px] font-bold tracking-tight text-[var(--ios-label)]">
+            {profile.name || 'Pengguna'}
+          </h2>
+          <p className="mt-0.5 max-w-xs truncate text-[14px] text-[var(--ios-secondary)]">
+            {profile.goal || 'Atur target self-improvement kamu'}
+          </p>
+        </section>
 
-        {/* Profile Form */}
+        {/* iOS Inset Grouped Form */}
         <section>
-          <h3 className="mb-1.5 px-2 text-[13px] font-semibold uppercase tracking-wide text-[var(--ios-secondary)]">
+          <h3 className="mb-1.5 px-3 text-[12px] font-semibold uppercase tracking-wider text-[var(--ios-secondary)]">
             Data Pengguna
           </h3>
-          <div className="overflow-hidden rounded-2xl bg-[var(--ios-card)] shadow-xs">
-            <div className="border-b border-[var(--ios-separator)] px-4 py-3">
-              <label className="block text-[12px] font-medium text-[var(--ios-secondary)]">
-                Nama Panggilan
+          <div className="overflow-hidden rounded-2xl bg-[var(--ios-card)] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+            <div className="flex items-center gap-3 px-4 py-3">
+              <label className="w-28 shrink-0 text-[15px] font-medium text-[var(--ios-label)]">
+                Nama
               </label>
               <input
                 type="text"
@@ -147,13 +157,15 @@ export function ProfileView() {
                 }
                 onBlur={handleSaveProfile}
                 placeholder="Nama kamu..."
-                className="mt-1 w-full bg-transparent text-[16px] font-medium text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)]/60 focus:outline-none"
+                className="w-full bg-transparent text-right text-[15px] text-[var(--ios-secondary)] placeholder:text-[var(--ios-secondary)]/50 focus:text-[var(--ios-label)] focus:outline-none"
               />
             </div>
 
-            <div className="px-4 py-3">
-              <label className="block text-[12px] font-medium text-[var(--ios-secondary)]">
-                Fokus / Target Self-Improve
+            <div className="ml-4 h-px bg-[var(--ios-separator)]/50" />
+
+            <div className="flex items-center gap-3 px-4 py-3">
+              <label className="w-28 shrink-0 text-[15px] font-medium text-[var(--ios-label)]">
+                Fokus
               </label>
               <input
                 type="text"
@@ -162,22 +174,24 @@ export function ProfileView() {
                   setProfile((prev) => ({ ...prev, goal: e.target.value }))
                 }
                 onBlur={handleSaveProfile}
-                placeholder="Contoh: Bangun bisnis & catat ide setiap hari"
-                className="mt-1 w-full bg-transparent text-[16px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)]/60 focus:outline-none"
+                placeholder="Target self-improve..."
+                className="w-full bg-transparent text-right text-[15px] text-[var(--ios-secondary)] placeholder:text-[var(--ios-secondary)]/50 focus:text-[var(--ios-label)] focus:outline-none"
               />
             </div>
           </div>
         </section>
 
-        {/* Appearance / Theme Settings (Compact iOS Picker Row) */}
+        {/* iOS Settings Appearance Row */}
         <section>
-          <h3 className="mb-1.5 px-2 text-[13px] font-semibold uppercase tracking-wide text-[var(--ios-secondary)]">
+          <h3 className="mb-1.5 px-3 text-[12px] font-semibold uppercase tracking-wider text-[var(--ios-secondary)]">
             Tampilan
           </h3>
-          <div className="flex items-center justify-between rounded-2xl bg-[var(--ios-card)] px-4 py-3 shadow-xs">
+          <div className="flex items-center justify-between rounded-2xl bg-[var(--ios-card)] px-4 py-3 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
             <div className="flex items-center gap-3">
-              <Palette className="h-5 w-5 text-[var(--ios-accent)]" />
-              <span className="text-[16px] font-medium text-[var(--ios-label)]">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ios-accent)] text-white">
+                <Palette className="h-4 w-4" />
+              </span>
+              <span className="text-[15px] font-medium text-[var(--ios-label)]">
                 Tema Aplikasi
               </span>
             </div>
@@ -187,18 +201,18 @@ export function ProfileView() {
                 type="button"
                 onClick={() => setIsThemeOpen((o) => !o)}
                 aria-label="Pilih tema aplikasi"
-                className="flex items-center gap-2 rounded-xl bg-[var(--ios-fill)] px-3 py-1.5 text-[14px] font-medium text-[var(--ios-label)] transition-transform active:scale-95"
+                className="flex items-center gap-1.5 rounded-lg px-2 py-1 text-[14px] font-medium text-[var(--ios-secondary)] transition-colors active:bg-[var(--ios-fill)]"
               >
                 <span
                   className="h-3 w-3 rounded-full border border-black/15"
                   style={{ backgroundColor: activeTheme.swatch }}
                 />
                 <span>{activeTheme.label}</span>
-                <ChevronsUpDown className="h-3.5 w-3.5 text-[var(--ios-secondary)]" />
+                <ChevronsUpDown className="h-3.5 w-3.5 opacity-70" />
               </button>
 
               {isThemeOpen && (
-                <div className="animate-ios-slide-up absolute right-0 top-full z-30 mt-2 max-h-64 w-52 overflow-y-auto rounded-2xl border border-[var(--ios-separator)] bg-[var(--ios-card-elevated)] p-1.5 shadow-2xl backdrop-blur-2xl">
+                <div className="animate-ios-slide-up absolute right-0 top-full z-30 mt-2 max-h-64 w-52 overflow-y-auto rounded-2xl border border-[var(--ios-separator)]/60 bg-[var(--ios-card-elevated)] p-1.5 shadow-2xl backdrop-blur-2xl">
                   {themes.map((item) => {
                     const isActive = profile.appearance === item.id;
                     return (

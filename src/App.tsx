@@ -10,6 +10,8 @@ import { BusinessIdeasView } from './components/BusinessIdeasView';
 import { NingsihChatView, type NingsihContext } from './components/NingsihChatView';
 import { ProfileView, loadProfile, applyAppearance } from './components/ProfileView';
 import { PolaroidCameraView } from './components/PolaroidCameraView';
+import { WorkoutQuestView } from './components/WorkoutQuestView';
+import { CashflowView } from './components/CashflowView';
 import { DraggableNingsihButton } from './components/DraggableNingsihButton';
 import type { Note } from './types/note';
 
@@ -165,10 +167,7 @@ export function App() {
   };
 
   return (
-    <div
-      data-theme={activeTab}
-      className="flex h-dvh w-full bg-[var(--ios-bg)] md:pl-20"
-    >
+    <div className="flex h-dvh w-full md:pl-20">
       <FloatingNav
         activeTab={activeTab}
         onSelectTab={setActiveTab}
@@ -182,6 +181,10 @@ export function App() {
         <ProfileView />
       ) : activeTab === 'camera' ? (
         <PolaroidCameraView />
+      ) : activeTab === 'workout' ? (
+        <WorkoutQuestView />
+      ) : activeTab === 'cashflow' ? (
+        <CashflowView />
       ) : activeTab === 'ningsih' ? (
         <NingsihChatView />
       ) : activeTab === 'business' ? (

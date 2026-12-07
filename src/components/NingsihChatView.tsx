@@ -174,7 +174,7 @@ Gunakan data tersebut jika user bertanya tentang ide, modal, profit, atau catata
   };
 
   return (
-    <div className="flex h-full w-full flex-col bg-[var(--ios-bg)]">
+    <div className="flex h-full w-full flex-col">
       {/* Header */}
       <header className="safe-top sticky top-0 z-10 flex items-center justify-between border-b border-[var(--ios-separator)] bg-[var(--ios-card-elevated)] px-4 pb-3 backdrop-blur-xl md:px-6 md:pt-3">
         <div className="flex items-center gap-2.5">
