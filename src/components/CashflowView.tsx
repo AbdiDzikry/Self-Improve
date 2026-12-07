@@ -408,7 +408,7 @@ export function CashflowView() {
             </h1>
           </div>
           {summary.uncategorizedCount > 0 && (
-            <span className="mb-1 rounded-full bg-amber-500/15 px-3 py-1 text-[12px] font-semibold text-amber-600 dark:text-amber-400">
+            <span className="mb-1 rounded-full bg-[var(--ios-accent)]/15 px-3 py-1 text-[12px] font-semibold text-[var(--ios-accent)]">
               {summary.uncategorizedCount} belum berkategori
             </span>
           )}
@@ -474,7 +474,7 @@ export function CashflowView() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Pengeluaran apa? (misal: Kopi)"
-                className="w-full flex-1 rounded-lg bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
+                className="w-full flex-1 rounded-lg bg-[var(--ios-fill)] px-3.5 py-2.5 text-[16px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
               />
               <input
                 type="number"
@@ -482,7 +482,7 @@ export function CashflowView() {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="Nominal (Rp)"
-                className="w-full rounded-lg bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none sm:w-36"
+                className="w-full rounded-lg bg-[var(--ios-fill)] px-3.5 py-2.5 text-[16px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none sm:w-36"
               />
             </div>
 
@@ -499,7 +499,7 @@ export function CashflowView() {
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--ios-accent)] py-2.5 text-[14px] font-semibold text-white active:opacity-80"
+              className="flex w-full items-center justify-center gap-1.5 rounded-[14px] bg-[var(--ios-accent)] min-h-[44px] py-3 text-[17px] font-semibold text-white active:opacity-80"
             >
               <Plus className="h-4 w-4" />
               <span>Simpan Pengeluaran</span>
@@ -549,7 +549,7 @@ export function CashflowView() {
                               className={`text-[12px] ${
                                 item.category
                                   ? 'text-[var(--ios-secondary)]'
-                                  : 'font-medium text-amber-600 dark:text-amber-400'
+                                  : 'font-medium text-[var(--ios-accent)]'
                               }`}
                             >
                               {item.category || 'Belum dikategorikan • Ketuk untuk edit'}
@@ -641,13 +641,13 @@ export function CashflowView() {
                 <button
                   type="button"
                   onClick={() => handleDelete(editingEntry.id)}
-                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-500/15 text-rose-500"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--ios-red)]/15 text-[var(--ios-red)]"
                 >
                   <Trash2 className="h-5 w-5" />
                 </button>
                 <button
                   type="submit"
-                  className="flex-1 rounded-xl bg-[var(--ios-accent)] py-3 text-[15px] font-semibold text-white active:opacity-80"
+                  className="flex-1 min-h-[44px] rounded-[14px] bg-[var(--ios-accent)] py-3 text-[17px] font-semibold text-white active:opacity-80"
                 >
                   Simpan Perubahan
                 </button>

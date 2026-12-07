@@ -287,7 +287,7 @@ export function WorkoutQuestView() {
               </div>
             </div>
 
-            <div className="flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-500/15 px-2.5 py-1 text-[12px] font-bold text-amber-600 dark:text-amber-400">
+            <div className="flex shrink-0 items-center gap-1.5 rounded-lg bg-[var(--ios-accent)]/15 px-2.5 py-1 text-[12px] font-bold text-[var(--ios-accent)]">
               <Flame className="h-3.5 w-3.5" />
               <span>{state.streak} Hari</span>
             </div>
@@ -338,7 +338,7 @@ export function WorkoutQuestView() {
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Nama tantangan (misal: Pull Up)"
-              className="w-full rounded-xl bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
+              className="w-full rounded-xl bg-[var(--ios-fill)] px-3.5 py-2.5 text-[16px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
             />
             <div className="flex gap-2">
               <input
@@ -346,7 +346,7 @@ export function WorkoutQuestView() {
                 value={newTarget}
                 onChange={(e) => setNewTarget(e.target.value)}
                 placeholder="Target (misal: 10 × 4 set)"
-                className="flex-1 rounded-xl bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
+                className="flex-1 rounded-xl bg-[var(--ios-fill)] px-3.5 py-2.5 text-[16px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
               />
               <input
                 type="number"
@@ -354,12 +354,12 @@ export function WorkoutQuestView() {
                 max={20}
                 value={newSets}
                 onChange={(e) => setNewSets(e.target.value)}
-                className="w-20 rounded-xl bg-[var(--ios-fill)] px-3 py-2.5 text-center text-[14px] text-[var(--ios-label)] focus:outline-none"
+                className="w-20 rounded-xl bg-[var(--ios-fill)] px-3 py-2.5 text-center text-[16px] text-[var(--ios-label)] focus:outline-none"
               />
             </div>
             <button
               type="submit"
-              className="w-full rounded-xl bg-[var(--ios-accent)] py-2.5 text-[14px] font-semibold text-white active:opacity-80"
+              className="w-full min-h-[44px] rounded-[14px] bg-[var(--ios-accent)] py-3 text-[17px] font-semibold text-white active:opacity-80"
             >
               Simpan Tantangan
             </button>
@@ -368,7 +368,7 @@ export function WorkoutQuestView() {
 
         {/* All Done Banner */}
         {allDone && (
-          <div className="flex items-center gap-3 rounded-2xl bg-emerald-500/15 px-4 py-3 text-emerald-700 dark:text-emerald-300">
+          <div className="flex items-center gap-3 rounded-2xl bg-[var(--ios-green)]/15 px-4 py-3 text-[var(--ios-green)]">
             <CheckCircle2 className="h-5 w-5 shrink-0" />
             <p className="text-[13px] font-semibold">
               Semua tantangan hari ini selesai! Streak kamu aman.
@@ -395,7 +395,7 @@ export function WorkoutQuestView() {
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           isDone
-                            ? 'bg-emerald-500/15 text-emerald-500'
+                            ? 'bg-[var(--ios-green)]/15 text-[var(--ios-green)]'
                             : 'bg-[var(--ios-fill)] text-[var(--ios-accent)]'
                         }`}
                       >
@@ -414,7 +414,7 @@ export function WorkoutQuestView() {
                     <span
                       className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                         isDone
-                          ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                          ? 'bg-[var(--ios-green)]/15 text-[var(--ios-green)]'
                           : 'bg-[var(--ios-fill)] text-[var(--ios-secondary)]'
                       }`}
                     >
@@ -430,7 +430,7 @@ export function WorkoutQuestView() {
                         return filled ? (
                           <CheckCircle2
                             key={idx}
-                            className="h-4 w-4 text-emerald-500"
+                            className="h-4 w-4 text-[var(--ios-green)]"
                           />
                         ) : (
                           <Circle

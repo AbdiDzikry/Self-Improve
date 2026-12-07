@@ -204,7 +204,7 @@ export function ProfileView() {
             </h1>
           </div>
           {savedToast && (
-            <span className="mb-1 flex items-center gap-1 rounded-full bg-emerald-500/15 px-3 py-1 text-[12px] font-semibold text-emerald-600 dark:text-emerald-400">
+            <span className="mb-1 flex items-center gap-1 rounded-full bg-[var(--ios-green)]/15 px-3 py-1 text-[12px] font-semibold text-[var(--ios-green)]">
               <Check className="h-3.5 w-3.5" />
               Tersimpan
             </span>
@@ -386,7 +386,7 @@ export function ProfileView() {
               className="flex w-full items-center justify-between px-4 py-3.5 text-left transition-colors active:bg-[var(--ios-fill)]"
             >
               <div className="flex items-center gap-3">
-                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500 text-white">
+                <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ios-green)] text-white">
                   <Download className="h-4 w-4" />
                 </span>
                 <div>

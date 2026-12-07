@@ -14,6 +14,8 @@ import { PolaroidCameraView } from './components/PolaroidCameraView';
 import { WorkoutQuestView } from './components/WorkoutQuestView';
 import { CashflowView } from './components/CashflowView';
 import { QrGeneratorView } from './components/QrGeneratorView';
+import { VirtualPetView } from './components/VirtualPetView';
+import { SpinWheelView } from './components/SpinWheelView';
 import { DraggableNingsihButton } from './components/DraggableNingsihButton';
 import type { Note } from './types/note';
 
@@ -210,6 +212,10 @@ export function App() {
         <CashflowView />
       ) : activeTab === 'qr' ? (
         <QrGeneratorView />
+      ) : activeTab === 'pet' ? (
+        <VirtualPetView />
+      ) : activeTab === 'wheel' ? (
+        <SpinWheelView />
       ) : activeTab === 'ningsih' ? (
         <NingsihChatView />
       ) : activeTab === 'business' ? (

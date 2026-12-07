@@ -127,7 +127,10 @@ export function QrGeneratorView() {
             }}
             className="relative flex flex-col items-center rounded-3xl border-2 p-4 shadow-sm transition-colors"
           >
-            <span className="mb-2 rounded-full bg-white/80 px-3 py-0.5 text-[12px] font-bold shadow-xs">
+            <span
+              style={{ color: activeTheme.fg }}
+              className="mb-2 rounded-full bg-white/90 px-3 py-0.5 text-[12px] font-bold shadow-xs"
+            >
               {emoji} {label.trim() || 'Scan Me!'}
             </span>
 

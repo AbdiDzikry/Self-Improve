@@ -108,9 +108,7 @@ export function DraggableNingsihButton({
       style={style}
       aria-label="Tanya Ningsih"
       title={`${title} (Geser untuk memindah posisi)`}
-      className={`touch-none fixed z-20 flex h-12 w-12 cursor-grab items-center justify-center rounded-full border border-black/10 bg-white text-[#1C1C1E] shadow-lg active:cursor-grabbing active:scale-95 ${
-        !dragCoords && pos.side === 'left' ? 'hover:translate-x-2' : ''
-      } ${!dragCoords && pos.side === 'right' ? 'hover:-translate-x-2' : ''}`}
+      className={`touch-none fixed z-20 flex h-12 w-12 cursor-grab items-center justify-center rounded-full border border-black/10 bg-white text-[#1C1C1E] shadow-lg active:cursor-grabbing active:scale-95`}
     >
       <Sparkles className="h-5 w-5 text-[var(--ios-accent)]" />
     </button>
