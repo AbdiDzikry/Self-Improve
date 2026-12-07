@@ -5,8 +5,9 @@ interface NoteEditorModalProps {
   note: Note | null;
   isOpen: boolean;
   onClose: () => void;
-  onSave: (title: string, content: string, pinned: boolean) => void;
+  onSave: (title: string, content: string, pinned: boolean, board?: string) => void;
   onDelete?: (id: string) => void;
+  onDevelopWithAI?: (title: string, content: string) => void;
 }
 
 export function NoteEditorModal({
@@ -15,6 +16,7 @@ export function NoteEditorModal({
   onClose,
   onSave,
   onDelete,
+  onDevelopWithAI,
 }: NoteEditorModalProps) {
   if (!isOpen) return null;
 
@@ -27,6 +29,7 @@ export function NoteEditorModal({
         onBack={onClose}
         onSave={onSave}
         onDelete={onDelete}
+        onDevelopWithAI={onDevelopWithAI}
       />
     </div>
   );

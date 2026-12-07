@@ -466,39 +466,40 @@ export function CashflowView() {
           </h2>
           <form
             onSubmit={handleAdd}
-            className="space-y-3 rounded-2xl bg-[var(--ios-card)] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+            className="space-y-2.5 rounded-xl bg-[var(--ios-card)] p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-4"
           >
-            <div className="flex gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 type="text"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="Pengeluaran apa? (misal: Kopi)"
-                className="flex-1 rounded-xl bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
+                className="w-full flex-1 rounded-lg bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
               />
               <input
                 type="number"
                 min={1}
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
-                placeholder="Nominal"
-                className="w-32 rounded-xl bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
+                placeholder="Nominal (Rp)"
+                className="w-full rounded-lg bg-[var(--ios-fill)] px-3.5 py-2.5 text-[14px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none sm:w-36"
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
               <CategoryDropdown
                 value={category}
                 onChange={setCategory}
                 emptyLabel="Pilih kategori nanti (Opsional)"
+                fullWidth
               />
 
-              <DateDropdown value={date} onChange={setDate} />
+              <DateDropdown value={date} onChange={setDate} fullWidth />
             </div>
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-[var(--ios-accent)] py-2.5 text-[14px] font-semibold text-white active:opacity-80"
+              className="flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--ios-accent)] py-2.5 text-[14px] font-semibold text-white active:opacity-80"
             >
               <Plus className="h-4 w-4" />
               <span>Simpan Pengeluaran</span>

@@ -1,6 +1,6 @@
-import { Lightbulb, Briefcase, Sparkles, Camera, User, Dumbbell, Wallet } from 'lucide-react';
+import { Lightbulb, Briefcase, Sparkles, Camera, User, Dumbbell, Wallet, QrCode } from 'lucide-react';
 
-export type NavTab = 'notes' | 'business' | 'ningsih' | 'camera' | 'workout' | 'cashflow' | 'profile';
+export type NavTab = 'notes' | 'business' | 'ningsih' | 'camera' | 'workout' | 'cashflow' | 'qr' | 'profile';
 
 interface FloatingNavProps {
   activeTab: NavTab;
@@ -95,6 +95,20 @@ export function FloatingNav({ activeTab, onSelectTab }: FloatingNavProps) {
         }`}
       >
         <Wallet className="h-5 w-5" />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onSelectTab('qr')}
+        aria-label="QR Instan"
+        title="QR Instan"
+        className={`flex h-11 w-11 items-center justify-center rounded-full transition-all duration-200 hover:scale-105 active:scale-90 ${
+          activeTab === 'qr'
+            ? 'bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]'
+            : 'text-[var(--ios-secondary)] hover:text-[var(--ios-label)]'
+        }`}
+      >
+        <QrCode className="h-5 w-5" />
       </button>
 
       <button

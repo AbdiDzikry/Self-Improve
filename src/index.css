@@ -249,13 +249,22 @@ body {
 
 .liquid-bottom-bar {
   position: fixed;
+  background: var(--ios-card-elevated);
+  border: 1px solid var(--ios-separator);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+
+[data-appearance="liquid-glass"] .liquid-bottom-bar {
+  border: none;
   background: rgba(255, 255, 255, 0.48);
   backdrop-filter: blur(18px) saturate(160%);
   -webkit-backdrop-filter: blur(18px) saturate(160%);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
 }
 
-.liquid-bottom-bar::before {
+[data-appearance="liquid-glass"] .liquid-bottom-bar::before {
   content: "";
   position: absolute;
   inset: 0;

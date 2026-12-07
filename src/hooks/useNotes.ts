@@ -31,23 +31,30 @@ export function useNotes() {
     }
   }, [notes]);
 
-  const addNote = useCallback((title: string, content: string, pinned = false) => {
-    const now = Date.now();
-    const newNote: Note = {
-      id: crypto.randomUUID(),
-      title: title.trim(),
-      content: content.trim(),
-      pinned,
-      createdAt: now,
-      updatedAt: now,
-      deletedAt: null,
-    };
-    setNotes((prev) => [newNote, ...prev]);
-    return newNote;
-  }, []);
+  const addNote = useCallback(
+    (title: string, content: string, pinned = false, board?: string) => {
+      const now = Date.now();
+      const newNote: Note = {
+        id: crypto.randomUUID(),
+        title: title.trim(),
+        content: content.trim(),
+        pinned,
+        board,
+        createdAt: now,
+        updatedAt: now,
+        deletedAt: null,
+      };
+      setNotes((prev) => [newNote, ...prev]);
+      return newNote;
+    },
+    []
+  );
 
   const updateNote = useCallback(
-    (id: string, updates: Partial<Pick<Note, 'title' | 'content' | 'pinned'>>) => {
+    (
+      id: string,
+      updates: Partial<Pick<Note, 'title' | 'content' | 'pinned' | 'board'>>
+    ) => {
       setNotes((prev) =>
         prev.map((note) =>
           note.id === id

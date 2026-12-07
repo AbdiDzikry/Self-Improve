@@ -410,7 +410,7 @@ export function PolaroidCameraView() {
                 className="flex items-center gap-1.5 rounded-full bg-[var(--ios-fill)] px-3.5 py-1.5 text-[13px] font-semibold text-[var(--ios-accent)] transition-opacity active:opacity-60"
               >
                 <Flame className="h-3.5 w-3.5" />
-                <span>Tinder</span>
+                <span>Swipe</span>
               </button>
             )}
             {trashedPhotos.length > 0 && (
@@ -811,7 +811,7 @@ export function PolaroidCameraView() {
               </button>
               <div className="text-center">
                 <h2 className="text-[16px] font-semibold text-[var(--ios-label)]">
-                  Mode Tinder
+                  Mode Swipe
                 </h2>
                 <p className="text-[11px] text-[var(--ios-secondary)]">
                   Kiri: Sampah (30 hari) • Kanan: Like

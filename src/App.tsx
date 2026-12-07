@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Search, SquarePen, Pin, Trash2, Lightbulb, Layers } from 'lucide-react';
 import { useNotes } from './hooks/useNotes';
+import { useBoards } from './hooks/useBoards';
 import { NoteEditorModal } from './components/NoteEditorModal';
 import { NoteEditorPane } from './components/NoteEditorPane';
 import { FloatingNav, type NavTab } from './components/FloatingNav';
@@ -12,6 +13,7 @@ import { ProfileView, loadProfile, applyAppearance } from './components/ProfileV
 import { PolaroidCameraView } from './components/PolaroidCameraView';
 import { WorkoutQuestView } from './components/WorkoutQuestView';
 import { CashflowView } from './components/CashflowView';
+import { QrGeneratorView } from './components/QrGeneratorView';
 import { DraggableNingsihButton } from './components/DraggableNingsihButton';
 import type { Note } from './types/note';
 
@@ -53,6 +55,11 @@ export function App() {
   const [isTrashOpen, setIsTrashOpen] = useState(false);
   const [quickNingsihContext, setQuickNingsihContext] =
     useState<NingsihContext | null>(null);
+  const [quickNingsihPrompt, setQuickNingsihPrompt] = useState('');
+  const [selectedBoard, setSelectedBoard] = useState<string>('Semua');
+  const [isAddingBoard, setIsAddingBoard] = useState(false);
+  const [newBoardName, setNewBoardName] = useState('');
+  const { boards, addBoard } = useBoards();
 
   useEffect(() => {
     applyAppearance(loadProfile().appearance);
@@ -60,13 +67,15 @@ export function App() {
 
   const filteredNotes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    if (!q) return notes;
-    return notes.filter(
-      (n) =>
+    return notes.filter((n) => {
+      if (selectedBoard !== 'Semua' && n.board !== selectedBoard) return false;
+      if (!q) return true;
+      return (
         n.title.toLowerCase().includes(q) ||
         n.content.toLowerCase().includes(q)
-    );
-  }, [notes, searchQuery]);
+      );
+    });
+  }, [notes, searchQuery, selectedBoard]);
 
   const activeNote = useMemo(
     () => notes.find((n) => n.id === selectedId) ?? null,
@@ -88,14 +97,28 @@ export function App() {
     setIsMobileEditorOpen(true);
   };
 
-  const handleSave = (title: string, content: string, pinned: boolean) => {
+  const handleSave = (
+    title: string,
+    content: string,
+    pinned: boolean,
+    board?: string
+  ) => {
     if (activeNote && !isCreatingNew) {
-      updateNote(activeNote.id, { title, content, pinned });
+      updateNote(activeNote.id, { title, content, pinned, board });
     } else {
-      const created = addNote(title, content, pinned);
+      const created = addNote(title, content, pinned, board);
       setSelectedId(created.id);
       setIsCreatingNew(false);
     }
+  };
+
+  const handleDevelopWithAI = (title: string, content: string) => {
+    const prompt = `Kembangkan ide ini menjadi konsep & langkah eksekusi:\n\nJudul: ${
+      title || 'Tanpa Judul'
+    }\n${content}`;
+    setQuickNingsihPrompt(prompt);
+    setQuickNingsihContext('notes');
+    setIsMobileEditorOpen(false);
   };
 
   const handleDelete = (id: string) => {
@@ -185,6 +208,8 @@ export function App() {
         <WorkoutQuestView />
       ) : activeTab === 'cashflow' ? (
         <CashflowView />
+      ) : activeTab === 'qr' ? (
+        <QrGeneratorView />
       ) : activeTab === 'ningsih' ? (
         <NingsihChatView />
       ) : activeTab === 'business' ? (
@@ -246,6 +271,62 @@ export function App() {
               className="w-full bg-transparent text-[16px] text-[var(--ios-label)] placeholder:text-[var(--ios-secondary)] focus:outline-none"
             />
           </div>
+
+          <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            {['Semua', ...boards].map((b) => {
+              const active = selectedBoard === b;
+              return (
+                <button
+                  key={b}
+                  type="button"
+                  onClick={() => setSelectedBoard(b)}
+                  className={`shrink-0 rounded-full px-3 py-1 text-[12px] font-semibold transition-colors ${
+                    active
+                      ? 'bg-[var(--ios-accent)] text-white'
+                      : 'bg-[var(--ios-fill)] text-[var(--ios-secondary)]'
+                  }`}
+                >
+                  {b}
+                </button>
+              );
+            })}
+            {isAddingBoard ? (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const clean = newBoardName.trim();
+                  if (clean) {
+                    addBoard(clean);
+                    setSelectedBoard(clean);
+                  }
+                  setNewBoardName('');
+                  setIsAddingBoard(false);
+                }}
+                className="flex shrink-0 items-center"
+              >
+                <input
+                  type="text"
+                  autoFocus
+                  value={newBoardName}
+                  onChange={(e) => setNewBoardName(e.target.value)}
+                  onBlur={() => {
+                    setNewBoardName('');
+                    setIsAddingBoard(false);
+                  }}
+                  placeholder="Nama pill..."
+                  className="w-24 rounded-full bg-[var(--ios-fill)] px-3 py-1 text-[12px] text-[var(--ios-label)] focus:outline-none"
+                />
+              </form>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsAddingBoard(true)}
+                className="shrink-0 rounded-full bg-[var(--ios-fill)] px-2.5 py-1 text-[12px] font-semibold text-[var(--ios-accent)]"
+              >
+                + Tambah
+              </button>
+            )}
+          </div>
         </header>
 
         {/* Notes List */}
@@ -306,6 +387,7 @@ export function App() {
             isNew={isCreatingNew}
             onSave={handleSave}
             onDelete={handleDelete}
+            onDevelopWithAI={handleDevelopWithAI}
           />
         ) : (
           <div className="flex h-full flex-col items-center justify-center bg-[var(--ios-card)] text-center">
@@ -367,7 +449,11 @@ export function App() {
         <div className="animate-ios-slide-up fixed inset-0 z-50 md:inset-auto md:bottom-6 md:right-6 md:h-[560px] md:w-[400px] md:overflow-hidden md:rounded-3xl md:border md:border-[var(--ios-separator)] md:shadow-2xl">
           <NingsihChatView
             focusContext={quickNingsihContext}
-            onClose={() => setQuickNingsihContext(null)}
+            initialPrompt={quickNingsihPrompt}
+            onClose={() => {
+              setQuickNingsihContext(null);
+              setQuickNingsihPrompt('');
+            }}
           />
         </div>
       )}

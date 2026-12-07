@@ -11,6 +11,7 @@ interface ChatMessage {
 
 interface NingsihChatViewProps {
   focusContext?: NingsihContext;
+  initialPrompt?: string;
   onClose?: () => void;
 }
 
@@ -66,6 +67,7 @@ function getContextLabel(focusContext: NingsihContext): string {
 
 export function NingsihChatView({
   focusContext = 'all',
+  initialPrompt = '',
   onClose,
 }: NingsihChatViewProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -75,7 +77,7 @@ export function NingsihChatView({
       text: getWelcomeText(focusContext),
     },
   ]);
-  const [input, setInput] = useState('');
+  const [input, setInput] = useState(initialPrompt);
   const [isLoading, setIsLoading] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
 
@@ -97,53 +99,51 @@ export function NingsihChatView({
     if (!textToSend) setInput('');
     setIsLoading(true);
 
-    const apiKey = import.meta.env.VITE_GEMINI_API_KEY;
-    if (!apiKey) {
-      setMessages((prev) => [
-        ...prev,
-        {
-          id: crypto.randomUUID(),
-          role: 'assistant',
-          text: 'API key belum dikonfigurasi di .env (VITE_GEMINI_API_KEY).',
-        },
-      ]);
-      setIsLoading(false);
-      return;
-    }
-
     try {
       const contextJson = getLocalAppContext(focusContext);
-      const response = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            systemInstruction: {
-              parts: [
-                {
-                  text: `Kamu adalah Ningsih, asisten AI pribadi di aplikasi Self Improve.
+      const payload = {
+        systemInstruction: {
+          parts: [
+            {
+              text: `Kamu adalah Ningsih, asisten AI pribadi di aplikasi Self Improve.
 Aturan menjawab:
 1. Jawab SINGKAT, PADAT, dan TO THE POINT (maksimal 2-4 kalimat kecuali user minta detail).
 2. Gunakan bahasa Indonesia yang santai tapi jelas.
 3. Kamu punya akses penuh ke data lokal user (Catatan Ide & Ide Bisnis) berikut ini dalam format JSON:
 ${contextJson}
 Gunakan data tersebut jika user bertanya tentang ide, modal, profit, atau catatannya.`,
-                },
-              ],
             },
-            contents: [
-              ...messages
-                .filter((m) => m.id !== 'welcome')
-                .map((m) => ({
-                  role: m.role === 'user' ? 'user' : 'model',
-                  parts: [{ text: m.text }],
-                })),
-              { role: 'user', parts: [{ text: trimmed }] },
-            ],
-          }),
-        }
-      );
+          ],
+        },
+        contents: [
+          ...messages
+            .filter((m) => m.id !== 'welcome')
+            .map((m) => ({
+              role: m.role === 'user' ? 'user' : 'model',
+              parts: [{ text: m.text }],
+            })),
+          { role: 'user', parts: [{ text: trimmed }] },
+        ],
+      };
+
+      let response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+
+      // Fallback for local `vite dev` where `/api/chat` is not mounted
+      const localKey = import.meta.env.VITE_GEMINI_API_KEY;
+      if (response.status === 404 && localKey) {
+        response = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${localKey}`,
+          {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          }
+        );
+      }
 
       const data = await response.json();
       const reply =
@@ -249,8 +249,24 @@ Gunakan data tersebut jika user bertanya tentang ide, modal, profit, atau catata
         </div>
       </div>
 
-      {/* Input Bar */}
-      <div className="border-t border-[var(--ios-separator)] bg-[var(--ios-card-elevated)] px-4 pb-24 pt-3 backdrop-blur-xl md:px-8 md:pb-4">
+      {/* Input Bar + Quick Prompt Chips */}
+      <div className="border-t border-[var(--ios-separator)] bg-[var(--ios-card-elevated)] px-4 pb-24 pt-2.5 backdrop-blur-xl md:px-8 md:pb-4">
+        <div className="mx-auto mb-2 flex max-w-2xl gap-1.5 overflow-x-auto pb-0.5">
+          {[
+            'Beri 3 ide baru',
+            'Evaluasi ide bisnisku',
+            'Rangkum catatanku',
+          ].map((prompt) => (
+            <button
+              key={prompt}
+              type="button"
+              onClick={() => setInput(prompt)}
+              className="shrink-0 rounded-full bg-[var(--ios-fill)] px-3 py-1 text-[12px] font-medium text-[var(--ios-label)] active:opacity-60"
+            >
+              {prompt}
+            </button>
+          ))}
+        </div>
         <form
           onSubmit={(e) => {
             e.preventDefault();

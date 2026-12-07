@@ -269,16 +269,16 @@ export function WorkoutQuestView() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-xl space-y-5 px-4 pt-4 md:px-8">
+      <main className="mx-auto w-full max-w-3xl space-y-4 px-4 pt-4 md:px-6">
         {/* Gamification Stats Card */}
-        <section className="rounded-2xl bg-[var(--ios-card)] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
-          <div className="flex items-center justify-between">
+        <section className="rounded-xl bg-[var(--ios-card)] p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.04)] sm:p-4">
+          <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[var(--ios-accent)]/15 text-[var(--ios-accent)]">
                 <Trophy className="h-5 w-5" />
               </span>
               <div>
-                <p className="text-[16px] font-bold text-[var(--ios-label)]">
+                <p className="text-[15px] font-bold text-[var(--ios-label)] sm:text-[16px]">
                   Level {level} • {currentLevelInfo.title}
                 </p>
                 <p className="text-[12px] text-[var(--ios-secondary)]">
@@ -287,17 +287,17 @@ export function WorkoutQuestView() {
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5 rounded-full bg-amber-500/15 px-3 py-1 text-[13px] font-bold text-amber-600 dark:text-amber-400">
-              <Flame className="h-4 w-4" />
+            <div className="flex shrink-0 items-center gap-1.5 rounded-lg bg-amber-500/15 px-2.5 py-1 text-[12px] font-bold text-amber-600 dark:text-amber-400">
+              <Flame className="h-3.5 w-3.5" />
               <span>{state.streak} Hari</span>
             </div>
           </div>
 
           {/* XP Progress Bar */}
-          <div className="mt-3.5">
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[var(--ios-fill)]">
+          <div className="mt-3">
+            <div className="h-2 w-full overflow-hidden rounded-md bg-[var(--ios-fill)]">
               <div
-                className="h-full rounded-full bg-[var(--ios-accent)] transition-all duration-300"
+                className="h-full rounded-md bg-[var(--ios-accent)] transition-all duration-300"
                 style={{ width: `${levelProgress}%` }}
               />
             </div>
@@ -310,7 +310,7 @@ export function WorkoutQuestView() {
           <button
             type="button"
             onClick={() => setIsRewardsOpen(true)}
-            className="mt-3 flex w-full items-center justify-between gap-3 rounded-xl bg-[var(--ios-fill)]/70 p-3 text-left transition-colors active:bg-[var(--ios-fill)]"
+            className="mt-2.5 flex w-full items-center justify-between gap-3 rounded-lg bg-[var(--ios-fill)]/70 p-2.5 text-left transition-colors active:bg-[var(--ios-fill)]"
           >
             <div className="flex items-start gap-2.5">
               <Gift className="mt-0.5 h-4 w-4 shrink-0 text-[var(--ios-accent)]" />
@@ -377,23 +377,23 @@ export function WorkoutQuestView() {
         )}
 
         {/* Quests List */}
-        <section className="space-y-3">
+        <section className="space-y-2.5">
           <h2 className="px-1 text-[12px] font-semibold uppercase tracking-wider text-[var(--ios-secondary)]">
             Daftar Tantangan Hari Ini
           </h2>
 
-          <div className="space-y-3">
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {state.quests.map((q) => {
               const isDone = q.completedSets >= q.totalSets;
               return (
                 <div
                   key={q.id}
-                  className="rounded-2xl bg-[var(--ios-card)] p-4 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
+                  className="flex flex-col justify-between rounded-xl bg-[var(--ios-card)] p-3.5 shadow-[0_1px_3px_rgba(0,0,0,0.04)]"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2.5">
                       <span
-                        className={`flex h-9 w-9 items-center justify-center rounded-xl ${
+                        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${
                           isDone
                             ? 'bg-emerald-500/15 text-emerald-500'
                             : 'bg-[var(--ios-fill)] text-[var(--ios-accent)]'
@@ -401,45 +401,45 @@ export function WorkoutQuestView() {
                       >
                         <Dumbbell className="h-4 w-4" />
                       </span>
-                      <div>
-                        <h3 className="text-[16px] font-semibold text-[var(--ios-label)]">
+                      <div className="min-w-0">
+                        <h3 className="truncate text-[15px] font-semibold text-[var(--ios-label)]">
                           {q.title}
                         </h3>
                         <p className="text-[12px] text-[var(--ios-secondary)]">
-                          {q.targetLabel} • +{q.xpPerSet} XP/set
+                          {q.targetLabel} • +{q.xpPerSet} XP
                         </p>
                       </div>
                     </div>
 
                     <span
-                      className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${
+                      className={`shrink-0 rounded-md px-2 py-0.5 text-[11px] font-semibold ${
                         isDone
                           ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
                           : 'bg-[var(--ios-fill)] text-[var(--ios-secondary)]'
                       }`}
                     >
-                      {isDone ? 'Selesai' : 'Belum Selesai'}
+                      {isDone ? 'Selesai' : 'Belum'}
                     </span>
                   </div>
 
                   {/* Set Progress Dots + Action */}
-                  <div className="mt-3.5 flex items-center justify-between gap-3">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="mt-3 flex items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-1">
                       {Array.from({ length: q.totalSets }).map((_, idx) => {
                         const filled = idx < q.completedSets;
                         return filled ? (
                           <CheckCircle2
                             key={idx}
-                            className="h-5 w-5 text-emerald-500"
+                            className="h-4 w-4 text-emerald-500"
                           />
                         ) : (
                           <Circle
                             key={idx}
-                            className="h-5 w-5 text-[var(--ios-separator)]"
+                            className="h-4 w-4 text-[var(--ios-separator)]"
                           />
                         );
                       })}
-                      <span className="ml-1 text-[12px] font-medium text-[var(--ios-secondary)]">
+                      <span className="ml-1 text-[11px] font-medium text-[var(--ios-secondary)]">
                         {q.completedSets}/{q.totalSets}
                       </span>
                     </div>
@@ -450,7 +450,7 @@ export function WorkoutQuestView() {
                           type="button"
                           onClick={() => resetQuest(q.id)}
                           aria-label="Reset set"
-                          className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--ios-fill)] text-[var(--ios-secondary)] active:opacity-60"
+                          className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ios-fill)] text-[var(--ios-secondary)] active:opacity-60"
                         >
                           <RotateCcw className="h-3.5 w-3.5" />
                         </button>
@@ -459,7 +459,7 @@ export function WorkoutQuestView() {
                         <button
                           type="button"
                           onClick={() => incrementSet(q.id)}
-                          className="rounded-full bg-[var(--ios-accent)] px-3.5 py-1.5 text-[12px] font-semibold text-white active:opacity-80"
+                          className="rounded-lg bg-[var(--ios-accent)] px-3 py-1.5 text-[12px] font-semibold text-white active:opacity-80"
                         >
                           +1 Set
                         </button>
@@ -468,7 +468,7 @@ export function WorkoutQuestView() {
                         type="button"
                         onClick={() => deleteQuest(q.id)}
                         aria-label="Hapus tantangan"
-                        className="flex h-8 w-8 items-center justify-center rounded-full bg-[var(--ios-fill)] text-[var(--ios-red)] active:opacity-60"
+                        className="flex h-7 w-7 items-center justify-center rounded-lg bg-[var(--ios-fill)] text-[var(--ios-red)] active:opacity-60"
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                       </button>
