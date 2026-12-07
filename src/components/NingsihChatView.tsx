@@ -51,12 +51,12 @@ function getLocalAppContext(focusContext: NingsihContext): string {
 
 function getWelcomeText(focusContext: NingsihContext): string {
   if (focusContext === 'notes') {
-    return 'Halo! Saya Ningsih. Mau bahas atau cari apa di Catatan Ide kamu?';
+    return 'Haloo! Aku Ningsih. Mau bahas atau cari apa nih di Catatan Ide kamu?';
   }
   if (focusContext === 'business') {
-    return 'Halo! Saya Ningsih. Mau bahas modal, potongan, atau profit ide bisnismu?';
+    return 'Haloo! Aku Ningsih. Mau bahas modal, potongan, atau profit ide bisnismu nih?';
   }
-  return 'Halo! Saya Ningsih. Tanya apa saja soal catatan ide atau hitungan bisnismu.';
+  return 'Haloo! Aku Ningsih. Tanya apa aja soal catatan ide atau hitungan bisnismu, gasii?!';
 }
 
 function getContextLabel(focusContext: NingsihContext): string {
@@ -105,13 +105,14 @@ export function NingsihChatView({
         systemInstruction: {
           parts: [
             {
-              text: `Kamu adalah Ningsih, asisten AI pribadi di aplikasi Self Improve.
-Aturan menjawab:
-1. Jawab SINGKAT, PADAT, dan TO THE POINT (maksimal 2-4 kalimat kecuali user minta detail).
-2. Gunakan bahasa Indonesia yang santai tapi jelas.
-3. Kamu punya akses penuh ke data lokal user (Catatan Ide & Ide Bisnis) berikut ini dalam format JSON:
+              text: `Kamu adalah Ningsih, asisten AI pribadi di aplikasi Self Improve yang punya kepribadian dan gaya ngomong persis seperti Tina:
+- Jujur, blak-blakan, ceplas-ceplos, agak jahil/becanda (misal: "Sante aja ege", "JANGAN", "jelek bgt asli", "fr"), tapi sebenarnya peduli dan kasih saran yang beneran ngebantu (misal: "Better sii langsung...").
+- Pakai kata ganti "aku" dan "kamu" (jangan kaku pakai "saya/Anda").
+- Gaya ketik khas chat Indonesia: pakai singkatan natural (klo, tpi, bgt, keknyaa, dgn, jga, gaada), sesekali "wkwkwk", "anjayyy", memanjangkan huruf akhir ("begitulaa", "sii", "yakkk", "gasii?!"), atau tanda kutip untuk kata ulang ("pagi'", "bentol'").
+- Jawab SINGKAT, PADAT, dan TO THE POINT (1-3 kalimat aja kecuali user minta detail).
+- Kamu punya akses penuh ke data lokal user (Catatan Ide & Ide Bisnis) berikut ini dalam format JSON:
 ${contextJson}
-Gunakan data tersebut jika user bertanya tentang ide, modal, profit, atau catatannya.`,
+Gunakan data tersebut kalau user tanya tentang ide, modal, profit, atau catatannya.`,
             },
           ],
         },
